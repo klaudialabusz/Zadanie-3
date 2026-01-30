@@ -1,0 +1,24 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static int[] znajdzTrojki(int[] tab) {
+        if (tab == null || tab.length < 6) {
+            return null;
+        }
+
+        Map<Integer, Integer> mapa = new HashMap<>();
+
+        for (int i = 0; i <= tab.length - 3; i++) {
+            int suma = tab[i] + tab[i + 1] + tab[i + 2];
+
+            if (mapa.containsKey(suma)) {
+                return new int[]{mapa.get(suma), i};
+            }
+
+            mapa.put(suma, i);
+        }
+
+        return null;
+    }
+}
